@@ -81,7 +81,7 @@ The plugin runs in normal boot mode on macOS Sequoia (`Darwin 24.x`, `x86_64`). 
 
 The plugin targets the shared driver routine and has no per-card PCI ID filter.
 
-On one RX 5700 XT running `24H326`, the same 252 Metal operations produced 47 allocation error lines before the change and zero after it, with all byte comparisons passing; median encode-to-completion time for repeated fixed-size allocations rose from 12.00 to 12.96 ms. On `24H5411c`, the fixed-offset build verified `orphanedReusableVidMemoryBytes = 0` after reboot, and the `1.1.0` `PatchScanner` was verified against the live `24H5411c` `AMDRadeonX6000` image (unique match at `+0x366c`) plus synthetic boundary tests. Separate boot testing of the repackaged `1.1.0` public binary is pending.
+On one RX 5700 XT running `24H326`, the same 252 Metal operations produced 47 allocation error lines before the change and zero after it, with all byte comparisons passing; median encode-to-completion time for repeated fixed-size allocations rose from 12.00 to 12.96 ms. On `24H5411c`, the `1.1.0` adaptive build has been boot-verified on hardware: IORegistry reported `VRAMFixActive = Yes`, `VRAMFixStatus = "active"`, `VRAMFixMethod = "symbol"`, and `VRAMFixOffset = 0x366c`, with `orphanedReusableVidMemoryBytes = 0`, `recoveryCount = 0`, and zero `Failed to allocate size` kernel log lines. The public `1.1.0` binary has byte-identical `__TEXT,__text` machine code to the boot-tested build, differing only in bundle identifier and binary UUID.
 
 ## Build from source
 

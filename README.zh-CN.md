@@ -81,7 +81,7 @@ ioreg -r -c AMDRadeonX6000_AMDNavi10GraphicsAccelerator -d 1 -l |
 
 插件作用于驱动的共享函数，代码没有按单张显卡的 PCI ID 筛选。
 
-在一台 RX 5700 XT 机器上，`24H326` 环境下相同的 252 次 Metal 操作在修改前产生 47 行分配错误、修改后为 0 行，两轮逐字节校验全部通过，重复申请固定容量时中位耗时从 12.00 ms 增至 12.96 ms。在 `24H5411c` 上，固定偏移版本已开机验证 `orphanedReusableVidMemoryBytes = 0`，`1.1.0` 的 `PatchScanner` 已通过边界单元测试并在本机 `24H5411c` 的 `AMDRadeonX6000` 镜像上离线验证唯一命中（`+0x366c`）。重新打包的公开版 `1.1.0` 尚待独立开机验证。
+在一台 RX 5700 XT 机器上，`24H326` 环境下相同的 252 次 Metal 操作在修改前产生 47 行分配错误、修改后为 0 行，两轮逐字节校验全部通过，重复申请固定容量时中位耗时从 12.00 ms 增至 12.96 ms。在 `24H5411c` 上，`1.1.0` 自适应版本已完成实机开机验证：IORegistry 显示 `VRAMFixActive = Yes`、`VRAMFixStatus = "active"`、`VRAMFixMethod = "symbol"`、`VRAMFixOffset = 0x366c`，实测 `orphanedReusableVidMemoryBytes = 0`、`recoveryCount = 0`，内核日志中 `Failed to allocate size` 为 0 行。公开版 `1.1.0` 与实机开机验证版的 `__TEXT,__text` 机器指令逐字节一致，仅插件标识与二进制 UUID 不同。
 
 ## 从源码编译
 
